@@ -43,8 +43,8 @@ Local Python development remains available with `python app.py` (after installin
 `requirements.txt`). Cloudflare Python Workers development/deployment uses:
 
 ```bash
-uv run pywrangler dev
-uv run pywrangler deploy
+uv run --group dev pywrangler dev
+uv run --group dev pywrangler deploy
 ```
 
 **Important database limitation:** the current application still uses a local SQLite
@@ -55,3 +55,17 @@ other financial records until the database layer is migrated to Cloudflare D1 (o
 another durable database) and the existing SQLite data is migrated. The Worker
 configuration fixes the current Wrangler static-directory detection error; it
 does not by itself complete that database migration.
+
+
+### Cloudflare Workers Builds settings (required)
+
+Set the Cloudflare Workers Builds deploy/build command to:
+
+```bash
+pip install uv && uv run --group dev pywrangler deploy
+```
+
+Do not use `npx wrangler deploy` for this Python Worker: it does not bundle the
+Python Workers SDK from this project's `pyproject.toml`. The Worker name in
+`wrangler.jsonc` is `uganda` to match the current Cloudflare CI project name.
+If you rename the Worker in Cloudflare, update that value to the same name.
