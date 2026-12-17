@@ -1,13 +1,11 @@
 [project]
 name = "keila-ai"
-version = "1.0.0"
+version = "1.0.2"
 requires-python = ">=3.13"
-dependencies = [
-    "Flask>=3.0,<4"
-]
+dependencies = ["flask>=3.0,<4"]
 
 [dependency-groups]
 dev = [
     "workers-py>=1.9",
-    "workers-runtime-sdk"
+    "workers-runtime-sdk",
 ]

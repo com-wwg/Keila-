@@ -6,7 +6,6 @@
   "compatibility_flags": ["python_workers"],
   "assets": {
     "directory": "./static",
-    "binding": "ASSETS",
-    "run_worker_first": ["/static/*"]
+    "base_path": "/static"
   }
 }
