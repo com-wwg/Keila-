@@ -31,3 +31,6 @@ The current application still uses Python `sqlite3` with a local file named `cod
 ## Payment limitation
 
 Deposit and withdrawal routes currently record requests; they are not connected to a real MTN, Airtel, card, or other payment processor.
+
+
+Cloudflare Worker entrypoint: `src/app.py` (self-contained Flask app + Worker handler). The local `python app.py` entrypoint remains available.

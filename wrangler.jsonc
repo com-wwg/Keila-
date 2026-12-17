@@ -1,9 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "uganda",
-  "main": "src/worker.py",
+  "main": "src/app.py",
   "compatibility_date": "2026-12-17",
-  "compatibility_flags": ["python_workers"],
+  "compatibility_flags": [
+    "python_workers"
+  ],
   "assets": {
     "directory": "./static",
     "base_path": "/static"

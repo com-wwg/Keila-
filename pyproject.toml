@@ -1,6 +1,6 @@
 [project]
 name = "keila-ai"
-version = "1.0.2"
+version = "1.0.3"
 requires-python = ">=3.13"
 dependencies = ["flask>=3.0,<4"]
 
