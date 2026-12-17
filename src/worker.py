@@ -3,8 +3,12 @@ from app import app
 
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
-        # Serve static assets through the Cloudflare Assets binding.
-        path = request.url.split("?", 1)[0]
-        if path.startswith("/static/"):
-            return await self.env.ASSETS.fetch(request)
+        url = request.url
+
+        if "/static/" in url:
+            from js import URL
+            asset_url = URL.new(url)
+            asset_url.pathname = asset_url.pathname.replace("/static/", "/", 1)
+            return await self.env.ASSETS.fetch(asset_url)
+
         return await wsgi.fetch(app, request, self.env)
