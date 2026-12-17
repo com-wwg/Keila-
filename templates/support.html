@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+.chat-page{max-width:760px;margin:0 auto;padding-bottom:8px}
+.chat-top{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #123b50;border-radius:17px;background:linear-gradient(135deg,rgba(0,186,255,.13),rgba(0,0,0,.92));box-shadow:0 0 18px rgba(0,186,255,.08)}
+.chat-brand-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;display:grid;place-items:center;background:rgba(0,186,255,.12);border:1px solid rgba(0,186,255,.42);color:#00baff}
+.chat-brand-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat-brand-copy{min-width:0;flex:1}
+.chat-brand-copy h1{font-size:20px;line-height:1.2;margin:0 0 5px;color:#fff}
+.chat-brand-copy p{font-family:Arial,sans-serif;font-size:12px;line-height:1.4;color:#aab9c2;margin:0}
+.chat-online{display:flex;align-items:center;gap:6px;color:#8df0b1;font:600 10px Arial,sans-serif;white-space:nowrap}
+.chat-online i{width:7px;height:7px;border-radius:50%;background:#35dc78;box-shadow:0 0 8px #35dc78}
+.chat-notice{margin:12px 0;padding:11px 13px;border:1px solid #173849;border-radius:12px;background:rgba(0,25,37,.7);color:#b8c8d0;font:12px/1.55 Arial,sans-serif}
+.chat-notice strong{color:#00c8ff}
+.chat-history{display:flex;flex-direction:column;gap:12px;padding:14px 2px 16px;min-height:210px}
+.chat-empty{margin:auto;text-align:center;padding:24px 12px;color:#9eafb9;font:13px/1.6 Arial,sans-serif}
+.chat-empty-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:18px;border:1px solid #15516a;background:rgba(0,186,255,.08);display:grid;place-items:center;color:#00baff}
+.chat-empty-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chat-empty strong{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+.chat-row{display:flex;width:100%}
+.chat-row.user{justify-content:flex-end}
+.chat-row.manager{justify-content:flex-start}
+.chat-bubble{max-width:86%;padding:11px 13px;border-radius:15px;border:1px solid #164052;background:#07141b;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.chat-row.user .chat-bubble{background:linear-gradient(145deg,#06394b,#052331);border-color:#087da0;border-bottom-right-radius:5px}
+.chat-row.manager .chat-bubble{border-bottom-left-radius:5px}
+.chat-sender{display:flex;align-items:center;gap:6px;margin-bottom:6px;color:#00c8ff;font:700 10px Arial,sans-serif;letter-spacing:.5px;text-transform:uppercase}
+.chat-sender svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chat-message{color:#eef5f8;font:13px/1.55 Arial,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-time{display:block;margin-top:7px;text-align:right;color:#8297a2;font:10px Arial,sans-serif}
+.chat-compose{position:sticky;bottom:70px;margin-top:4px;padding:11px;border:1px solid #164154;border-radius:16px;background:rgba(0,8,13,.97);box-shadow:0 0 20px rgba(0,0,0,.4);z-index:5}
+.chat-compose label{display:block;margin:0 0 8px;color:#c8d8df;font:600 12px Arial,sans-serif}
+.chat-compose-row{display:flex;align-items:flex-end;gap:8px}
+.chat-compose textarea{flex:1;min-width:0;min-height:44px;max-height:120px;resize:vertical;padding:12px;border:1px solid #245064;border-radius:12px;background:#030b10;color:#fff;font:13px/1.45 Arial,sans-serif;outline:none}
+.chat-compose textarea:focus{border-color:#00baff;box-shadow:0 0 0 2px rgba(0,186,255,.12)}
+.chat-compose textarea::placeholder{color:#718691}
+.chat-send{min-height:44px;min-width:48px;padding:0 13px;border:1px solid #00baff;border-radius:12px;background:linear-gradient(135deg,#00baff,#087fae);color:#001018;font:700 12px Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+.chat-send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat-footnote{text-align:center;color:#718691;font:10px/1.5 Arial,sans-serif;margin:8px 3px 0}
+@media(max-width:480px){.chat-top{padding:11px}.chat-brand-copy h1{font-size:18px}.chat-online{font-size:9px}.chat-bubble{max-width:91%}.chat-compose{bottom:68px;padding:9px}.chat-send{min-width:44px;padding:0 10px}}
+</style>
+
+<div class="chat-page">
+  <header class="chat-top">
+    <div class="chat-brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/><path d="M8 12h8M8 9h5"/></svg>
+    </div>
+    <div class="chat-brand-copy">
+      <h1>KEILA Support</h1>
+      <p>Questions or need help? Send our team a message.</p>
+    </div>
+    <div class="chat-online"><i></i> SUPPORT</div>
+  </header>
+
+  <div class="chat-notice">
+    <strong>Welcome to KEILA Support.</strong> Write your question clearly and our team can reply in this conversation. Keep your password and private payment details to yourself.
+  </div>
+
+  <section class="chat-history" aria-label="Support conversation">
+    {% for m in messages %}
+      {% set is_user = m.sender == 'USER' %}
+      <div class="chat-row {{ 'user' if is_user else 'manager' }}">
+        <article class="chat-bubble">
+          <div class="chat-sender">
+            {% if is_user %}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+              You
+            {% else %}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8 8 9 4.6-1 8-4 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+              KEILA Support
+            {% endif %}
+          </div>
+          <div class="chat-message">{{ m.message }}</div>
+          <time class="chat-time">{{ m.created_at }}</time>
+        </article>
+      </div>
+    {% else %}
+      <div class="chat-empty">
+        <div class="chat-empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/><path d="M8 12h8M8 9h5"/></svg>
+        </div>
+        <strong>Your conversation starts here</strong>
+        Send KEILA Support a message and your conversation history will appear here.
+      </div>
+    {% endfor %}
+  </section>
+
+  <form class="chat-compose" method="post" action="{{ url_for('support') }}">
+    <label for="supportMessage">Write a message</label>
+    <div class="chat-compose-row">
+      <textarea id="supportMessage" name="message" rows="2" maxlength="2000" placeholder="Type your message to KEILA Support..." required></textarea>
+      <button class="chat-send" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+        <span>Send</span>
+      </button>
+    </div>
+    <p class="chat-footnote">Never share your password, PIN or one-time verification code.</p>
+  </form>
+</div>
+{% endblock %}

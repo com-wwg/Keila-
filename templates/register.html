@@ -1,0 +1,13 @@
+{% extends 'base.html' %}{% block content %}
+<div class="title">Welcome</div>
+<form method="post">
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Phone"><rect x="5" y="2.75" width="14" height="18.5" rx="2.4"/><path d="M9 6.5h6M10 18h4"/></svg><input name="phone" type="tel" autocomplete="tel" placeholder="Phone Number" aria-label="Phone Number" required></div>
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Password"><rect x="4" y="10" width="16" height="11" rx="2.2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg><input type="password" name="password" autocomplete="new-password" placeholder="Set Password" aria-label="Set Password" required></div>
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Confirm password"><rect x="4" y="10" width="16" height="11" rx="2.2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M8.5 15.5l2.2 2.2 4.8-5"/></svg><input type="password" name="confirm" autocomplete="new-password" placeholder="Confirm Password" aria-label="Confirm Password" required></div>
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Verification code"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h.01M12 9h.01M17 9h.01M7 14h.01M12 14h.01M17 14h.01"/></svg><input name="captcha_input" placeholder="Verification code" aria-label="Verification code" required><span style="background:#fff;color:#2870d0;padding:9px 14px;border-radius:8px;font-size:22px;font-weight:bold">{{real_captcha}}</span></div>
+  <input type="hidden" name="real_captcha" value="{{real_captcha}}">
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Invitation code"><circle cx="9" cy="8" r="4"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0M17 8h5M19.5 5.5v5"/></svg><input name="invite" value="{{invite}}" placeholder="Invitation Code" aria-label="Invitation Code"></div>
+  <button class="button" type="submit">Register</button>
+</form>
+<div class="linkrow"><a href="/login">‹ Login</a></div>
+{% endblock %}

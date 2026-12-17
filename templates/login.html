@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+<div class="title">Welcome</div>
+<form method="post">
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Phone"><rect x="5" y="2.75" width="14" height="18.5" rx="2.4"/><path d="M9 6.5h6M10 18h4"/></svg><input name="phone" type="tel" autocomplete="tel" placeholder="Phone Number" aria-label="Phone Number" required></div>
+  <div class="field"><svg viewBox="0 0 24 24" role="img" aria-label="Password"><rect x="4" y="10" width="16" height="11" rx="2.2"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></svg><input type="password" name="password" autocomplete="current-password" placeholder="Login Password" aria-label="Login Password" required></div>
+  <button class="button" type="submit">Login</button>
+</form>
+<div class="linkrow"><a href="/register">‹ Register</a><a href="/reset">Forgot your password?</a></div>
+{% endblock %}

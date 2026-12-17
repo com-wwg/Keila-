@@ -1,0 +1,39 @@
+{% extends 'base.html' %}{% block content %}
+<div class="ai-head"><div><div class="title ai-title">KEILA AI</div><div class="ai-subtitle">LIVE ROBOTS • AI MINING LAB</div></div><div class="live-pill"><span></span> LIVE</div></div>
+
+<section class="robot-lab real-infrastructure">
+  <div class="lab-title"><b>REAL COMPUTING INFRASTRUCTURE</b><span>● PHOTO GALLERY</span></div>
+  <div class="mining-photo-grid"><figure><img src="https://cdn.sanity.io/images/2iccs2ie/production/b5351a2b3e8081368c6a86952efa7eeef93a51ab-2048x1364.jpg" alt="Hut 8 ASIC mining machines"><figcaption>Hut 8 ASIC mining racks</figcaption></figure><figure><img src="https://cdn.sanity.io/images/2iccs2ie/production/55b5988ae4983b58015c2b41ebbd17daf2c332b9-2048x1152.jpg" alt="Hut 8 Vega data centre"><figcaption>Industrial data centre</figcaption></figure></div>
+  <p class="muted">Photographs show real industrial computing and mining infrastructure. They are illustrative and do not represent live monitoring of a specific machine assigned to your account.</p>
+</section>
+
+<section class="live-panel">
+  <div class="section-heading"><span class="pulse-dot"></span><b>AI Machine Network</b><span class="online">ALL SYSTEMS ONLINE</span></div>
+  <p class="muted">Each machine has its own AI operating unit and live activity feed.</p>
+  <div class="mini-robots">{% for code,p in plans.items() %}<div class="mini-robot"><div class="mini-bot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="3"/><path d="M12 2v4M8 11h.01M16 11h.01M9 15h6M2 11v4m20-4v4"/></svg></div><b>{{code}}</b><small>{{p.series}} AI</small><span>● ACTIVE</span></div>{% endfor %}</div>
+</section>
+
+<section class="points-card">
+  <div><div class="muted">Referral AI Points</div><div class="points-value" id="pointsValue">{{points}}</div><small>Earn 10 points when a person you invited makes an approved deposit through your referral link.</small></div>
+  <a class="button" href="/invite">INVITE PEOPLE</a>
+</section>
+
+<section class="mining-tools">
+  <div class="section-heading"><b>Mining Tools</b><span class="muted">Promotional credits</span></div>
+  <div class="tool-note">These miners generate <b>in-app promotional credits</b>. They are separate from your withdrawable wallet balance.</div>
+  <div class="tool-grid">
+  {% for t in tool_catalog %}<div class="tool-card"><div class="tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 14 4l6 4-10 16zM11 9l5 3M7 15l5 3"/></svg></div><h3>{{t.name}}</h3><div class="tool-cost">{{t.cost}} points</div><div class="tool-rate">UGX <b>{{'{:,.2f}'.format(t.rate)}}</b> / second</div><div class="tool-capacity">Capacity: UGX {{'{:,.0f}'.format(t.capacity)}}</div><form method="post" action="/ai-mining/buy/{{loop.index0}}"><button class="button">ACTIVATE</button></form></div>{% endfor %}
+  </div>
+</section>
+
+<section class="active-miners"><div class="section-heading"><b>My Active Miners</b><span class="muted">Updates every second</span></div>
+{% for m in tools %}<div class="miner-row" data-rate="{{m.rate}}" data-earned="{{m.earned}}" data-capacity="{{m.capacity}}"><div><b>{{m.tool_name}}</b><small>{{m.points_cost}} points · {{'{:,.2f}'.format(m.rate)}} UGX/sec</small></div><div class="miner-earned">UGX <span>0.00</span></div></div>{% else %}<div class="muted">No mining tools active yet.</div>{% endfor %}
+</section>
+
+<script>
+(function(){
+  const rows=document.querySelectorAll('.miner-row');
+  rows.forEach(row=>{let base=parseFloat(row.dataset.earned||0),rate=parseFloat(row.dataset.rate||0),cap=parseFloat(row.dataset.capacity||0),start=Date.now(); const out=row.querySelector('.miner-earned span'); function tick(){let v=Math.min(cap,base+rate*(Date.now()-start)/1000);out.textContent=v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});} tick(); setInterval(tick,1000);});
+})();
+</script>
+{% endblock %}
