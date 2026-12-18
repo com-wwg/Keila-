@@ -627,29 +627,26 @@ def register():
 
 @app.route("/login",methods=["GET","POST"])
 def login():
-    init_db()
-    if request.method == "POST":
-        phone = request.form.get("phone", "").strip()
-        password = request.form.get("password", "")
-        con = db()
-        try:
-            u = con.execute(
-                "SELECT * FROM users WHERE phone=?", (phone,)
-            ).fetchone()
-            if not u or not hmac.compare_digest(
-                u["password"], pw_hash(password)
-            ):
-                flash("Invalid phone number or password.", "error")
+    if request.method=="POST":
+        phone=request.form.get("phone","").strip(); password=request.form.get("password","")
+        con=db(); u=con.execute("SELECT * FROM users WHERE phone=?",(phone,)).fetchone()
+        if not u or not hmac.compare_digest(u["password"],pw_hash(password)): flash("Invalid phone number or password.","error")
+        else:
+            session.clear()
+            session["uid"]=u["id"]
+            latest=con.execute("SELECT * FROM announcements WHERE enabled=1 ORDER BY id DESC LIMIT 1").fetchone()
+            if latest and int(latest["id"]) > int(u["announcement_seen_id"] or 0):
+                session["show_announcement"]=True
+                session["announcement_popup"]={
+                    "title":latest["title"],
+                    "message":latest["message"],
+                    "id":latest["id"]
+                }
             else:
-                session.clear()
-                session["uid"] = u["id"]
-                con.close()
-                return redirect(url_for("home"))
-        finally:
-            try:
-                con.close()
-            except Exception:
-                pass
+                session["show_announcement"]=False
+                session.pop("announcement_popup",None)
+            con.close()
+            return redirect(url_for("home"))
     return render_template("login.html")
 
 @app.route("/logout")
@@ -679,6 +676,7 @@ def home():
     con.close()
     ai_income,today=active_income(u["id"])
     last,this=invite_counts(u["id"])
+    monthly_salary=last*3000
     con_inv=db()
     invite_count=con_inv.execute(
         "SELECT COUNT(*) AS n FROM users WHERE invited_by=?",
@@ -694,7 +692,7 @@ def home():
         con2.commit()
         con2.close()
 
-    return render_template("home.html",user=current_user(),products=products,ai_income=ai_income,today=today,invite_count=invite_count,team_count=team_count,team_income=team_income,announcement=announcement,pending_withdrawal=pending_withdrawal,latest_deposit=latest_deposit,show_announcement=show_announcement,announcement_popup=popup,active="Home")
+    return render_template("home.html",user=current_user(),products=products,ai_income=ai_income,today=today,invite_count=invite_count,team_count=team_count,team_income=team_income,announcement=announcement,pending_withdrawal=pending_withdrawal,latest_deposit=latest_deposit,monthly_salary=monthly_salary,show_announcement=False,announcement_popup=None,active="Home")
 
 @app.route("/my")
 @required
@@ -1706,3 +1704,4 @@ if WorkerEntrypoint is not None:
     class Default(WorkerEntrypoint):
         async def fetch(self, request):
             return await wsgi.fetch(app, request, self.env)
+

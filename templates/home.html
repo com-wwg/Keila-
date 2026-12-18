@@ -1,112 +1,56 @@
-{% extends 'base.html' %}
+{% extends "base.html" %}
 {% block content %}
 <style>
-.home{padding:0 0 12px;font-family:Georgia,'Times New Roman',serif}
-.home-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 18px}
-.home-brand{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:bold;letter-spacing:.4px}
-.brand-mark{width:52px;height:52px;border:1px solid #1683ff;border-radius:15px;background:#061522;display:flex;align-items:center;justify-content:center;color:#00c8ff;font-size:24px;font-weight:bold;box-shadow:0 0 14px rgba(0,190,255,.18)}
-.brand-copy small{display:block;color:#00baff;font-size:12px;letter-spacing:2px;margin-top:2px}
-.message-link{text-decoration:none;color:#fff;text-align:center;min-width:58px}
-.message-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;margin:auto}.message-icon svg{width:32px;height:32px;fill:none;stroke:#08bde8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.message-label{font-size:13px;margin-top:5px;color:#08bde8;font-weight:bold}
-.hero2{position:relative;overflow:hidden;border:1px solid #008dcc;border-radius:18px;background:#000;box-shadow:0 0 18px rgba(0,190,255,.14);height:158px;margin-bottom:12px}
-.hero2-slide{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;pointer-events:none}.hero2-slide.active{opacity:1;pointer-events:auto}
-.hero2-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.52);transform-origin:center center}.hero2-slide.active:first-child img{animation:axeAutoMove 18s ease-in-out infinite}.hero2-slide.active:nth-child(2) img{animation:robotAutoMove 20s ease-in-out infinite alternate}.hero2-slide.active:nth-child(3) img{animation:heroPan 22s ease-in-out infinite alternate-reverse}@keyframes axeAutoMove{0%{transform:scale(1.02) translate3d(0,0,0) rotate(-1deg)}25%{transform:scale(1.015) translate3d(-2px,-3px,0) rotate(1deg)}50%{transform:scale(1.025) translate3d(3px,0,0) rotate(-1deg)}75%{transform:scale(1.015) translate3d(-2px,3px,0) rotate(1deg)}100%{transform:scale(1.02) translate3d(0,0,0) rotate(-1deg)}}@keyframes robotAutoMove{from{transform:scale(1.02) translate3d(-1%,0,0)}to{transform:scale(1.025) translate3d(1%,-1%,0)}}@keyframes heroPan{from{transform:scale(1.03) translateX(-1%)}to{transform:scale(1.025) translateX(1%)}}
-.hero2-overlay{position:absolute;left:15px;right:15px;bottom:17px}.hero2-title{font-size:18px;color:#09c8ff;font-weight:bold;margin-bottom:5px}.hero2-text{font-size:12px;line-height:1.35;color:#fff;max-width:90%}
-.hero2-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #00baff;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:29px;line-height:34px;z-index:3;cursor:pointer}.hero2-arrow.left{left:10px}.hero2-arrow.right{right:10px}
-.hero2-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:3}.hero2-dot{width:8px;height:8px;border-radius:50%;background:#777}.hero2-dot.active{width:25px;border-radius:7px;background:#08bde8}
-.home-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat-card{display:block;text-decoration:none;color:#111;background:#fff;border-radius:13px;overflow:hidden;box-shadow:0 0 10px rgba(0,190,255,.10);min-height:82px}.stat-value{display:flex;align-items:center;justify-content:center;min-height:50px;padding:6px 4px;font-size:18px;font-weight:bold;word-break:break-word}.stat-label{background:#08bde8;color:#fff;text-align:center;padding:7px 4px;font-size:12px;min-height:32px}
-.home-stats.three{grid-template-columns:repeat(3,1fr);gap:8px}.home-stats.three .stat-card{min-height:78px}.home-stats.three .stat-value{min-height:46px;font-size:17px}.home-stats.three .stat-label{font-size:10px;padding:7px 2px;min-height:30px}
-.news{border:1px solid #008dcc;border-radius:17px;background:rgba(0,0,0,.58);padding:15px;margin-top:2px}.news-head{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:bold;margin-bottom:14px}.news-head .more{margin-left:auto;color:#08bde8;text-decoration:none;font-size:15px}.news-head span{color:#08bde8;font-size:29px}.news-item{border:1px solid #123c50;border-radius:12px;padding:10px;margin-top:10px;background:rgba(0,0,0,.42)}.news-item strong{color:#9befff;display:block;margin-bottom:6px}.news-item p{margin:0;color:#ddd;line-height:1.35;font-size:12px}
-@media(max-width:480px){.home-brand{font-size:22px}.brand-mark{width:42px;height:42px}.hero2{height:145px;border-radius:15px}.hero2-title{font-size:16px}.hero2-text{font-size:11px}.hero2-arrow{width:34px;height:34px;font-size:24px;line-height:28px}.stat-value{font-size:16px}.stat-label{font-size:10px}.home-stats.three .stat-value{font-size:15px}.home-stats.three .stat-label{font-size:9px}}
+.pimco-home{width:100%;max-width:520px;margin:0 auto;padding:2px 0 24px}
+.pimco-brand{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px;padding:4px 2px 8px}
+.pimco-brand-left{display:flex;align-items:center;gap:10px;min-width:0}
+.pimco-mark{width:42px;height:42px;flex:none;border:1px solid #1683ff;border-radius:13px;background:#061522;color:#00c8ff;display:grid;place-items:center;font:800 18px Arial;box-shadow:0 0 14px rgba(0,190,255,.2)}
+.pimco-brand-name{font:800 21px Georgia,serif;letter-spacing:.2px;color:#fff;line-height:1}
+.pimco-brand-name small{display:block;color:#00baff;font:700 9px Arial,sans-serif;letter-spacing:2px;margin-top:5px}
+.pimco-support{color:#08bde8;text-decoration:none;font:700 11px Arial,sans-serif;text-align:center}.pimco-support span{display:block;font-size:22px;line-height:22px}
+.pimco-hero{height:174px;position:relative;overflow:hidden;border:1px solid #008dcc;border-radius:19px;background:#000;box-shadow:0 0 17px rgba(0,190,255,.14);margin-bottom:13px}
+.pimco-hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .55s ease}.pimco-hero-slide.active{opacity:1}
+.pimco-hero-slide img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.55);animation:keilaHeroDrift 14s ease-in-out infinite alternate}
+.pimco-hero-copy{position:absolute;left:15px;right:15px;bottom:18px;text-shadow:0 2px 5px #000}.pimco-hero-copy b{display:block;color:#09c8ff;font:bold 18px Georgia,serif;margin-bottom:5px}.pimco-hero-copy span{font:12px/1.4 Georgia,serif;color:#fff;max-width:330px;display:block}
+.pimco-hero-dots{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2}.pimco-hero-dot{width:7px;height:7px;border-radius:9px;background:#777}.pimco-hero-dot.active{width:22px;background:#08bde8}
+@keyframes keilaHeroDrift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.08) translateX(.5%)}}
+.pimco-balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 15px}.pimco-balance{overflow:hidden;text-decoration:none;border:1px solid #008dcc;border-radius:16px;background:rgba(0,0,0,.72);box-shadow:0 0 12px rgba(0,190,255,.1);min-width:0}.pimco-balance-value{min-height:53px;padding:9px 5px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:bold 17px Georgia,serif;overflow-wrap:anywhere}.pimco-balance-label{background:#08bde8;color:#fff;text-align:center;padding:8px 4px;font:12px Georgia,serif;min-height:33px}
+.pimco-section-head{display:flex;align-items:center;justify-content:space-between;margin:17px 2px 9px}.pimco-section-head h2{font:bold 16px Georgia,serif;color:#08c5f5;margin:0}.pimco-section-head a{font:700 11px Arial,sans-serif;color:#08bde8;text-decoration:none}
+.pimco-quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.pimco-quick a{min-width:0;text-decoration:none;text-align:center;color:#fff;border:1px solid #075879;border-radius:14px;padding:10px 3px 9px;background:rgba(0,13,20,.82);font:11px Georgia,serif}.pimco-quick i{display:block;font:normal 22px Arial,sans-serif;color:#08bde8;margin-bottom:5px}
+.pimco-machine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pimco-machine{min-width:0;overflow:hidden;border:1px solid #087fae;border-radius:15px;background:rgba(0,0,0,.82);box-shadow:0 0 12px rgba(0,190,255,.09);text-decoration:none;color:#fff}.pimco-machine img{width:100%;height:128px;display:block;object-fit:contain;background:#fff}.pimco-machine-info{padding:9px 9px 10px}.pimco-machine-info b{display:block;color:#08c5f5;font:bold 12px Georgia,serif}.pimco-machine-info small{display:block;color:#bbb;font:10px/1.35 Arial,sans-serif;margin-top:4px}
+.pimco-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.pimco-feature{border:1px solid #087fae;border-radius:15px;padding:12px;background:rgba(0,0,0,.72);color:#fff;text-decoration:none;min-width:0}.pimco-feature .symbol{font-size:22px;color:#08bde8}.pimco-feature b{display:block;color:#08c5f5;font:bold 13px Georgia,serif;margin:5px 0}.pimco-feature small{color:#bbb;font:10px/1.4 Arial,sans-serif}.pimco-feature strong{display:block;font:bold 15px Georgia,serif;margin-top:7px}
+.pimco-notice,.pimco-announcement{border:1px solid #087fae;border-radius:15px;background:rgba(0,0,0,.72);padding:12px;margin-top:9px;color:#fff}.pimco-notice{display:flex;align-items:center;gap:10px}.pimco-notice .symbol{font-size:25px;color:#08bde8}.pimco-notice b,.pimco-announcement b{display:block;color:#08c5f5;font:bold 13px Georgia,serif}.pimco-notice small,.pimco-announcement p{display:block;color:#ccc;font:11px/1.4 Arial,sans-serif;margin:4px 0 0}.pimco-notice a{margin-left:auto;color:#08bde8;font:700 11px Arial,sans-serif;text-decoration:none;white-space:nowrap}.pimco-announcement .tag{display:inline-block;color:#08bde8;border:1px solid #087fae;border-radius:8px;padding:3px 7px;font:700 9px Arial,sans-serif;margin-bottom:7px}
+@media(max-width:380px){.pimco-hero{height:158px}.pimco-hero-copy b{font-size:16px}.pimco-machine img{height:112px}.pimco-quick a{font-size:10px}}@media(prefers-reduced-motion:reduce){.pimco-hero-slide img{animation:none}.pimco-hero-slide{transition:none}}
 </style>
-
-<div class="home">
-  <div class="home-head">
-    <div class="home-brand"><div class="brand-mark">CX</div><div class="brand-copy">KEILA AI<small>AI PLATFORM</small></div></div>
-    <a class="message-link" href="{{ url_for('support') }}" aria-label="Open customer support"><div class="message-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/><path d="M8 12h8M8 9h5"/></svg></div><div class="message-label">Support</div></a>
-  </div>
-
-  <div class="hero2" id="homeHero" aria-label="KEILA AI infrastructure slideshow">
-    <div class="hero2-slide active"><img src="/static/keila_home_slide_1.webp" alt="Renewable energy and computing infrastructure"><div class="hero2-overlay"><div class="hero2-title">POWERING COMPUTE</div><div class="hero2-text">Explore modern energy and technology infrastructure.</div></div></div>
-    <div class="hero2-slide"><img src="/static/keila_home_slide_2.webp" alt="Industrial computing equipment"><div class="hero2-overlay"><div class="hero2-title">INDUSTRIAL COMPUTING</div><div class="hero2-text">Infrastructure designed for high-performance operations.</div></div></div>
-    <div class="hero2-slide"><img src="/static/keila_home_slide_3.webp" alt="Modern data centre facility"><div class="hero2-overlay"><div class="hero2-title">DATA CENTRE TECHNOLOGY</div><div class="hero2-text">Discover the systems behind modern computing.</div></div></div>
-    <div class="hero2-slide"><img src="/static/keila_home_slide_4.webp" alt="Large-scale computing facility"><div class="hero2-overlay"><div class="hero2-title">NEXT-GENERATION INFRASTRUCTURE</div><div class="hero2-text">Technology, infrastructure and innovation.</div></div></div>
-    <button class="hero2-arrow left" type="button" aria-label="Previous" onclick="heroMove(-1)">‹</button><button class="hero2-arrow right" type="button" aria-label="Next" onclick="heroMove(1)">›</button>
-    <div class="hero2-dots"><span class="hero2-dot active"></span><span class="hero2-dot"></span><span class="hero2-dot"></span><span class="hero2-dot"></span></div>
-  </div>
-
-  <div class="home-stats">
-    <a class="stat-card" href="{{ url_for('deposit') }}">
-      <div class="stat-value">
-        {% if latest_deposit %}
-          UGX {{ '{:,.0f}'.format(latest_deposit.amount) }}
-        {% else %}
-          UGX 0
-        {% endif %}
-      </div>
-      <div class="stat-label">Deposit details</div>
-      {% if latest_deposit %}<small>{{ latest_deposit.status }}</small>{% endif %}
-    </a>
-
-    <a class="stat-card" href="{{ url_for('withdraw') }}">
-      <div class="stat-value">
-        {% if pending_withdrawal %}
-          UGX {{ '{:,.0f}'.format(pending_withdrawal.amount) }}
-        {% else %}
-          UGX 0
-        {% endif %}
-      </div>
-      <div class="stat-label">Withdraw details</div>
-      {% if pending_withdrawal %}<small>{{ pending_withdrawal.status }}</small>{% endif %}
-    </a>
-    <a class="stat-card" href="{{ url_for('income') }}"><div class="stat-value">UGX {{ '{:,.0f}'.format(ai_income) }}</div><div class="stat-label">AI Income</div></a>
-    <a class="stat-card" href="{{ url_for('income') }}"><div class="stat-value">UGX {{ '{:,.0f}'.format(today) }}</div><div class="stat-label">Today's earnings</div></a>
-  </div>
-
-  <div class="home-stats three">
-    <a class="stat-card" href="{{ url_for('invite') }}"><div class="stat-value">{{ invite_count }}</div><div class="stat-label">Invite Count</div></a>
-    <a class="stat-card" href="{{ url_for('my_team') }}"><div class="stat-value">{{ team_count }}</div><div class="stat-label">Team Count</div></a>
-    <a class="stat-card" href="{{ url_for('income') }}"><div class="stat-value">UGX {{ '{:,.0f}'.format(team_income) }}</div><div class="stat-label">Team income</div></a>
-  </div>
-
-  <style>
-    .home-machines{margin:12px 0 14px;border:1px solid #087ca5;border-radius:16px;background:rgba(0,0,0,.55);padding:12px}
-    .home-machines-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
-    .home-machines-head strong{font-size:17px;color:#08bde8}
-    .home-machines-head a{font-size:12px;color:#08bde8;text-decoration:none}
-    .home-machine-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-    .home-machine{min-width:0;border:1px solid #16465b;border-radius:12px;overflow:hidden;background:#07131b}
-    .home-machine img{display:block;width:100%;height:112px;object-fit:contain;background:#fff}
-    .home-machine span{display:block;padding:7px 5px;text-align:center;font-size:11px;color:#d8f7ff}
-    @media(max-width:480px){.home-machines{padding:10px}.home-machine img{height:96px}.home-machines-head strong{font-size:15px}}
-  </style>
-  <section class="home-machines" aria-label="KEILA AI machines">
-    <div class="home-machines-head"><strong>KEILA AI Machines</strong><a href="{{ url_for('invest') }}">Explore plans →</a></div>
-    <div class="home-machine-grid">
-      <div class="home-machine"><img loading="lazy" src="/static/keila_ai_machine_1.webp" alt="Gold AI computing machine"><span>AI Machine 01</span></div>
-      <div class="home-machine"><img loading="lazy" src="/static/keila_ai_machine_2.webp" alt="Green AI computing machine"><span>AI Machine 02</span></div>
-      <div class="home-machine"><img loading="lazy" src="/static/keila_ai_machine_3.webp" alt="Blue AI computing machine"><span>AI Machine 03</span></div>
-      <div class="home-machine"><img loading="lazy" src="/static/keila_ai_machine_4.webp" alt="Black AI computing machine with red lighting"><span>AI Machine 04</span></div>
-    </div>
-  </section>
-
-  <div class="news">
-    <div class="news-head"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px;fill:none;stroke:#08bde8;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/></svg> Customer Support <a class="more" href="{{ url_for('support') }}">Open support</a></div>
-    {% if announcement %}
-    <div class="news-item">
-      <strong>{{ announcement.title }}</strong>
-      <p>{{ announcement.message }}</p>
-    </div>
-    {% endif %}
-    <div class="news-item"><strong>Deposit assistance</strong><p>Visit Deposit Details to submit a deposit request and check its approval status. If you need help, send our support team a message.</p></div>
-  </div>
+<div class="pimco-home">
+<header class="pimco-brand"><div class="pimco-brand-left"><div class="pimco-mark">K</div><div class="pimco-brand-name">KEILA AI<small>AI COMPUTING PLATFORM</small></div></div><a class="pimco-support" href="{{ url_for('support') }}"><span>☏</span>Support</a></header>
+<section class="pimco-hero" id="keilaPimcoHero" aria-label="KEILA AI infrastructure slideshow">
+<div class="pimco-hero-slide active"><img src="{{ url_for('static',filename='keila_hero_1.jpg') }}" alt="Wind-powered computing facility"><div class="pimco-hero-copy"><b>POWERING COMPUTE WITH ENERGY</b><span>Explore the infrastructure supporting modern computing operations.</span></div></div>
+<div class="pimco-hero-slide"><img src="{{ url_for('static',filename='keila_hero_2.jpg') }}" alt="Industrial computing equipment"><div class="pimco-hero-copy"><b>INDUSTRIAL COMPUTING SYSTEMS</b><span>Discover large-scale equipment and high-density computing facilities.</span></div></div>
+<div class="pimco-hero-slide"><img src="{{ url_for('static',filename='keila_hero_3.jpg') }}" alt="Data centre building"><div class="pimco-hero-copy"><b>ADVANCED DATA CENTRES</b><span>Explore modern data-centre infrastructure and computing technology.</span></div></div>
+<div class="pimco-hero-slide"><img src="{{ url_for('static',filename='keila_hero_4.jpg') }}" alt="Computing facility at sunset"><div class="pimco-hero-copy"><b>THE FUTURE OF COMPUTING</b><span>Discover the systems and infrastructure behind digital innovation.</span></div></div>
+<div class="pimco-hero-dots"><i class="pimco-hero-dot active"></i><i class="pimco-hero-dot"></i><i class="pimco-hero-dot"></i><i class="pimco-hero-dot"></i></div></section>
+<section class="pimco-balance-grid" aria-label="Account balances">
+<a class="pimco-balance" href="{{ url_for('deposit') }}"><div class="pimco-balance-value">{% if latest_deposit %}UGX {{ '{:,.0f}'.format(latest_deposit.amount) }}{% else %}UGX 0{% endif %}</div><div class="pimco-balance-label">Deposit details</div></a>
+<a class="pimco-balance" href="{{ url_for('withdraw') }}"><div class="pimco-balance-value">{% if pending_withdrawal %}UGX {{ '{:,.0f}'.format(pending_withdrawal.amount) }}{% else %}UGX 0{% endif %}</div><div class="pimco-balance-label">Withdraw details</div></a>
+<a class="pimco-balance" href="{{ url_for('income') }}"><div class="pimco-balance-value">UGX {{ '{:,.0f}'.format(ai_income) }}</div><div class="pimco-balance-label">AI Income</div></a>
+<a class="pimco-balance" href="{{ url_for('income') }}"><div class="pimco-balance-value">UGX {{ '{:,.0f}'.format(today) }}</div><div class="pimco-balance-label">Today's earnings</div></a></section>
+<div class="pimco-section-head"><h2>Quick Access</h2><a href="{{ url_for('my') }}">My account →</a></div>
+<section class="pimco-quick"><a href="{{ url_for('invest') }}"><i>▣</i>AI Plans</a><a href="{{ url_for('raffle') }}"><i>✧</i>Raffle</a><a href="{{ url_for('invite') }}"><i>♧</i>Invite</a><a href="{{ url_for('support') }}"><i>✉</i>Support</a><a href="{{ url_for('income') }}"><i>↗</i>Income</a><a href="{{ url_for('my_team') }}"><i>♙</i>My Team</a><a href="{{ url_for('ai_mining') }}"><i>⌘</i>AI Mining</a><a href="{{ url_for('deposit') }}"><i>＋</i>Deposit</a></section>
+<div class="pimco-section-head"><h2>AI Machines</h2><a href="{{ url_for('ai_mining') }}">Explore all →</a></div>
+<section class="pimco-machine-grid">
+<a class="pimco-machine" href="{{ url_for('ai_mining') }}"><img src="{{ url_for('static',filename='keila_machine_1.jpg') }}" alt="Gold AI computing machine"><div class="pimco-machine-info"><b>GOLD COMPUTE MACHINE</b><small>High-performance computing equipment</small></div></a>
+<a class="pimco-machine" href="{{ url_for('ai_mining') }}"><img src="{{ url_for('static',filename='keila_machine_2.jpg') }}" alt="Green AI computing machine"><div class="pimco-machine-info"><b>GREEN COMPUTE MACHINE</b><small>Industrial computing equipment</small></div></a>
+<a class="pimco-machine" href="{{ url_for('ai_mining') }}"><img src="{{ url_for('static',filename='keila_machine_3.jpg') }}" alt="Blue AI computing machine"><div class="pimco-machine-info"><b>BLUE COMPUTE MACHINE</b><small>Advanced ASIC-style machine</small></div></a>
+<a class="pimco-machine" href="{{ url_for('ai_mining') }}"><img src="{{ url_for('static',filename='keila_machine_4.jpg') }}" alt="Red AI computing machine"><div class="pimco-machine-info"><b>RED COMPUTE MACHINE</b><small>High-density computing equipment</small></div></a></section>
+<div class="pimco-section-head"><h2>Monthly Benefits</h2><a href="{{ url_for('my') }}">View details →</a></div>
+<section class="pimco-feature-grid">
+<a class="pimco-feature" href="{{ url_for('my') }}"><div class="symbol">▤</div><b>Monthly Salary</b><small>Referral salary from last month's eligible invites.</small><strong>UGX {{ '{:,.0f}'.format(monthly_salary) }}</strong></a>
+<a class="pimco-feature" href="{{ url_for('my') }}"><div class="symbol">◇</div><b>Monthly Reward</b><small>Check your referral reward and claim status.</small><strong>View rewards →</strong></a>
+<a class="pimco-feature" href="{{ url_for('raffle') }}"><div class="symbol">✧</div><b>Raffle Chances</b><small>View and reveal your available promotional chances.</small><strong>Open raffle →</strong></a>
+<a class="pimco-feature" href="{{ url_for('invite') }}"><div class="symbol">♧</div><b>Referral Team</b><small>Invite members and track your team activity.</small><strong>{{ invite_count }} invites</strong></a></section>
+<div class="pimco-notice"><div class="symbol">☏</div><div><b>Customer Support</b><small>Contact the KEILA support team whenever you need assistance.</small></div><a href="{{ url_for('support') }}">Open →</a></div>
+{% if announcement %}<div class="pimco-section-head"><h2>Latest Announcement</h2></div><section class="pimco-announcement"><span class="tag">KEILA UPDATE</span><b>{{ announcement.title }}</b><p>{{ announcement.message }}</p></section>{% endif %}
 </div>
-
-<script>
-(function(){
-  const slides=document.querySelectorAll('.hero2-slide'),dots=document.querySelectorAll('.hero2-dot');let i=0;
-  window.heroMove=function(step){slides[i].classList.remove('active');dots[i].classList.remove('active');i=(i+step+slides.length)%slides.length;slides[i].classList.add('active');dots[i].classList.add('active')};
-  setInterval(function(){heroMove(1)},10000);
-})();
-</script>
+<script>(function(){const root=document.getElementById('keilaPimcoHero');if(!root)return;const slides=[...root.querySelectorAll('.pimco-hero-slide')],dots=[...root.querySelectorAll('.pimco-hero-dot')];let index=0;function show(next){slides[index].classList.remove('active');dots[index].classList.remove('active');index=(next+slides.length)%slides.length;slides[index].classList.add('active');dots[index].classList.add('active')}window.setInterval(()=>show(index+1),6500)})();</script>
 {% endblock %}
