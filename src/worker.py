@@ -627,6 +627,7 @@ def register():
 
 @app.route("/login",methods=["GET","POST"])
 def login():
+    init_db()
     if request.method == "POST":
         phone = request.form.get("phone", "").strip()
         password = request.form.get("password", "")
