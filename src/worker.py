@@ -627,26 +627,28 @@ def register():
 
 @app.route("/login",methods=["GET","POST"])
 def login():
-    if request.method=="POST":
-        phone=request.form.get("phone","").strip(); password=request.form.get("password","")
-        con=db(); u=con.execute("SELECT * FROM users WHERE phone=?",(phone,)).fetchone()
-        if not u or not hmac.compare_digest(u["password"],pw_hash(password)): flash("Invalid phone number or password.","error")
-        else:
-            session.clear()
-            session["uid"]=u["id"]
-            latest=con.execute("SELECT * FROM announcements WHERE enabled=1 ORDER BY id DESC LIMIT 1").fetchone()
-            if latest and int(latest["id"]) > int(u["announcement_seen_id"] or 0):
-                session["show_announcement"]=True
-                session["announcement_popup"]={
-                    "title":latest["title"],
-                    "message":latest["message"],
-                    "id":latest["id"]
-                }
+    if request.method == "POST":
+        phone = request.form.get("phone", "").strip()
+        password = request.form.get("password", "")
+        con = db()
+        try:
+            u = con.execute(
+                "SELECT * FROM users WHERE phone=?", (phone,)
+            ).fetchone()
+            if not u or not hmac.compare_digest(
+                u["password"], pw_hash(password)
+            ):
+                flash("Invalid phone number or password.", "error")
             else:
-                session["show_announcement"]=False
-                session.pop("announcement_popup",None)
-            con.close()
-            return redirect(url_for("home"))
+                session.clear()
+                session["uid"] = u["id"]
+                con.close()
+                return redirect(url_for("home"))
+        finally:
+            try:
+                con.close()
+            except Exception:
+                pass
     return render_template("login.html")
 
 @app.route("/logout")
