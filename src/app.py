@@ -14,7 +14,7 @@ BASE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB=os.path.join(BASE,"codex700.db")
 app=Flask(__name__, template_folder=os.path.join(BASE,"templates"), static_folder=os.path.join(BASE,"static"), static_url_path="/static")
 # Embed Jinja templates in the Worker bundle; Workers do not expose a normal project filesystem.
-app.jinja_loader = DictLoader(TEMPLATES)
+# Render loads the actual templates from the templates directory.
 app.secret_key=os.environ.get("SECRET_KEY","change-this-before-production")
 
 PLANS={
